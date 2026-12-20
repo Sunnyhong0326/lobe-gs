@@ -21,6 +21,81 @@
     /* ---- LoBE-GS page-specific styles ---- */
     .lobe { font-variant: small-caps; letter-spacing: 0.02em; }
 
+    /* Paper header and featured talk. */
+    .hero .hero-body { padding: 2.5rem 1.25rem 1.5rem; }
+    .publication-title.title {
+      color: #000;
+      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+      line-height: 1.28;
+      text-wrap: balance;
+      margin-bottom: 1rem;
+    }
+    .publication-title .project-name {
+      display: block;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .publication-authors {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem 1.25rem;
+      font-size: 1.125rem;
+      margin-bottom: 0.35rem;
+    }
+    .publication-authors a.author-link { color: #176abe !important; }
+    .publication-links { margin-top: 0.7rem; }
+    .publication-links .button { font-size: 0.925rem; }
+    #presentation { padding: 0 1.5rem; }
+    #presentation .image {
+      border-radius: 8px;
+      overflow: hidden;
+      background: #111;
+    }
+    .presentation-frame {
+      background: #f6f8fa;
+      border: 1px solid #e4e8ed;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .presentation-preview {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(transparent 50%, rgba(4, 12, 26, 0.85)),
+                  url('./static/images/comparisons/bigcity/ours/00344.png') center / cover;
+    }
+    .presentation-preview:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+    .presentation-preview svg { width: clamp(3rem, 8vw, 4.5rem); fill: #ed001b; }
+    .presentation-preview:hover svg { fill: red; }
+    .presentation-label {
+      position: absolute;
+      bottom: 7%;
+      left: 5%;
+      font: 500 clamp(0.85rem, 2vw, 1.25rem)/1.3 'Google Sans', sans-serif;
+      color: #fff;
+    }
+    .presentation-label strong {
+      display: block;
+      font-size: clamp(1.5rem, 5vw, 3.5rem);
+      color: inherit;
+    }
+    #presentation .method-caption { margin-top: 0.5rem; }
+    @media screen and (max-width: 768px) {
+      .hero .hero-body { padding: 1.5rem 1rem 1rem; }
+      .publication-title .project-name { font-size: 2rem; }
+      .publication-authors { font-size: 1rem; column-gap: 0.9rem; }
+      .author-list { display: grid; grid-template-columns: repeat(2, max-content); }
+      .publication-links .button { font-size: 0.85rem; padding-inline: 1em; }
+      #presentation { padding-inline: 0.75rem; }
+      .presentation-frame { padding: 6px; }
+    }
+
+    @media screen and (max-width: 359px) {
+      .author-list { font-size: 0.875rem; column-gap: 0.4rem; }
+    }
+
     /* Placeholder boxes for media you will drop in later. */
     .media-placeholder {
       display: flex;
@@ -437,60 +512,53 @@
 </head>
 <body>
 
-<nav class="navbar" role="navigation" aria-label="main navigation">
-  <div class="navbar-brand">
-    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-    </a>
-  </div>
-</nav>
-
-
 <section class="hero">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">
-            <span class="lobe">LoBE-GS</span>: Load-Balanced and Efficient 3D Gaussian
-            Splatting for Large-Scale Scene Reconstruction
+          <h1 class="title publication-title">
+            <span class="project-name">LoBE-GS</span>
+            Load-Balanced and Efficient 3D Gaussian Splatting for Large-Scale Scene Reconstruction
           </h1>
 
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><a href="https://sunnyhong0326.github.io/">Sheng-Hsiang Hung</a><sup>1</sup>,</span>
-            <span class="author-block"><a href="">Ting-Yu Yen</a><sup>1</sup>,</span>
-            <span class="author-block"><a href="https://about.j3soon.com/">Wei-Fang Sun</a><sup>2</sup>,</span>
-            <span class="author-block"><a href="https://www.linkedin.com/in/simonsee?originalSubdomain=sg">Simon See</a><sup>2</sup>,</span>
-            <span class="author-block"><a href="https://vmlab-nthu.notion.site/Dr-Shih-Hsuan-Hung-143b8d611ddc808c9ec9c1b9988486fb">Shih-Hsuan Hung</a><sup>1</sup>,</span>
-            <span class="author-block"><a href="https://cgv.cs.nthu.edu.tw/hkchu/">Hung-Kuo Chu</a><sup>1</sup></span>
+          <div class="publication-authors author-list">
+            <span class="author-block"><a class="author-link" href="https://sunnyhong0326.github.io/">Sheng-Hsiang Hung</a><sup>1</sup></span>
+            <span class="author-block"><a class="author-link" href="">Ting-Yu Yen</a><sup>1</sup></span>
+            <span class="author-block"><a class="author-link" href="https://about.j3soon.com/">Wei-Fang Sun</a><sup>2</sup></span>
+            <span class="author-block"><a class="author-link" href="https://www.linkedin.com/in/simonsee?originalSubdomain=sg">Simon See</a><sup>2</sup></span>
+            <span class="author-block"><a class="author-link" href="https://vmlab-nthu.notion.site/Dr-Shih-Hsuan-Hung-143b8d611ddc808c9ec9c1b9988486fb">Shih-Hsuan Hung</a><sup>1</sup></span>
+            <span class="author-block"><a class="author-link" href="https://cgv.cs.nthu.edu.tw/hkchu/">Hung-Kuo Chu</a><sup>1</sup></span>
           </div>
 
-          <div class="is-size-5 publication-authors">
+          <div class="publication-authors">
             <span class="author-block"><sup>1</sup>National Tsing-Hua University</span>
             <span class="author-block"><sup>2</sup>NVIDIA AI Technology Center</span>
           </div>
 
-          <div class="is-size-4 has-text-weight-bold publication-authors">
+          <div class="is-size-5 has-text-weight-bold publication-authors">
             <span class="author-block">WACV 2027</span>
           </div>
 
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <span class="link-block">
-                <a href=https://arxiv.org/abs/2510.01767 class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon"><i class="ai ai-arxiv"></i></span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a href=https://github.com/Sunnyhong0326/lobe-gs class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon"><i class="fab fa-github"></i></span>
-                  <span>Code</span>
-                </a>
-              </span>
-            </div>
+          <div class="publication-links">
+            <span class="link-block">
+              <a href=https://arxiv.org/abs/2510.01767 class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="ai ai-arxiv"></i></span>
+                <span>arXiv</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#presentation" class="button is-normal is-rounded is-dark">
+                <span class="icon" aria-hidden="true"><i class="fab fa-youtube"></i></span>
+                <span>Video</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href=https://github.com/Sunnyhong0326/lobe-gs class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>Code</span>
+              </a>
+            </span>
           </div>
         </div>
       </div>
@@ -499,39 +567,45 @@
 </section>
 
 
-<!-- Video Gallery -->
-<section class="section" id="comparisons">
+<!-- Conference presentation -->
+<section class="section" id="presentation" aria-label="WACV 2027 presentation">
   <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-
-        <!-- Flat list of result clips. Each entry is {src, label}; the caption shows the label. -->
-        <div id="video-gallery" class="video-gallery"
-             data-videos='[
-               {"src":"./static/videos/comparisons/bigcity_3.mp4","label":"MatrixCity BigCity"},
-               {"src":"./static/videos/comparisons/smallcity_2.mp4","label":"MatrixCity SmallCity"},
-               {"src":"./static/videos/comparisons/building.mp4","label":"Building (Mill19)"},
-               {"src":"./static/videos/comparisons/rubble.mp4","label":"Rubble (Mill19)"},
-               {"src":"./static/videos/comparisons/residence.mp4","label":"Residence (UrbanScene3D)"},
-               {"src":"./static/videos/comparisons/sciart.mp4","label":"Sci-Art (UrbanScene3D)"}
-             ]'>
-          <div class="vg-player">
-            <button class="vg-nav vg-prev" type="button" aria-label="Previous">
-              <i class="fas fa-chevron-left"></i>
-            </button>
-            <div class="vg-viewport">
-              <div class="vg-track"><!-- video items injected by index.js --></div>
-            </div>
-            <button class="vg-nav vg-next" type="button" aria-label="Next">
-              <i class="fas fa-chevron-right"></i>
-            </button>
-          </div>
-          <div class="vg-caption"></div>
-          <div class="ic2-dots vg-dots"></div>
-        </div>
-
+    <div class="presentation-frame">
+      <div class="image is-16by9">
+        <a class="presentation-preview" href="https://youtu.be/vByRRKTTZ0A"
+           aria-label="Play the LoBE-GS WACV 2027 presentation on YouTube" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 72 50" aria-hidden="true">
+            <rect width="72" height="50" rx="12"/>
+            <path fill="white" d="M30 14 L49 25 L30 36 Z"/>
+          </svg>
+          <span class="presentation-label"><strong>LoBE-GS</strong>WACV 2027 Presentation</span>
+        </a>
+        <template id="presentation-player">
+          <iframe class="has-ratio"
+                  src="https://www.youtube-nocookie.com/embed/vByRRKTTZ0A?autoplay=1&amp;playsinline=1"
+                  title="LoBE-GS: Load-Balanced and Efficient 3D Gaussian Splatting for Large-Scale Scene Reconstruction"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </template>
       </div>
     </div>
+    <p class="method-caption">
+      <a href="https://youtu.be/vByRRKTTZ0A" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+    </p>
+    <script>
+      // Keep the YouTube link for file: previews, which cannot send a Referer.
+      if (location.protocol === 'https:' || location.protocol === 'http:') {
+        const cover = document.querySelector('#presentation .presentation-preview');
+        cover.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const player = document.getElementById('presentation-player').content.firstElementChild.cloneNode(true);
+          cover.replaceWith(player);
+          player.focus({ preventScroll: true });
+        });
+      }
+    </script>
   </div>
 </section>
 
@@ -577,6 +651,43 @@
 </section>
 
 
+
+<!-- Video Gallery -->
+<section class="section" id="comparisons">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+
+        <h2 class="title is-3 has-text-centered">Rendering Results</h2>
+        <!-- Flat list of result clips. Each entry is {src, label}; the caption shows the label. -->
+        <div id="video-gallery" class="video-gallery"
+             data-videos='[
+               {"src":"./static/videos/comparisons/bigcity_3.mp4","label":"MatrixCity BigCity"},
+               {"src":"./static/videos/comparisons/smallcity_2.mp4","label":"MatrixCity SmallCity"},
+               {"src":"./static/videos/comparisons/building.mp4","label":"Building (Mill19)"},
+               {"src":"./static/videos/comparisons/rubble.mp4","label":"Rubble (Mill19)"},
+               {"src":"./static/videos/comparisons/residence.mp4","label":"Residence (UrbanScene3D)"},
+               {"src":"./static/videos/comparisons/sciart.mp4","label":"Sci-Art (UrbanScene3D)"}
+             ]'>
+          <div class="vg-player">
+            <button class="vg-nav vg-prev" type="button" aria-label="Previous">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="vg-viewport">
+              <div class="vg-track"><!-- video items injected by index.js --></div>
+            </div>
+            <button class="vg-nav vg-next" type="button" aria-label="Next">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+          <div class="vg-caption"></div>
+          <div class="ic2-dots vg-dots"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Method -->
 <section class="section" id="method">
